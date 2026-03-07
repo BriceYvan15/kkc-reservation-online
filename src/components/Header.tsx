@@ -1,98 +1,121 @@
-
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
+import { IconDownload, IconMenu, IconX } from './Icons';
+
+const KKCLogo: React.FC<{ size?: number }> = ({ size = 36 }) => (
+  <svg width={size} height={size} viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1024" height="1024" rx="200" fill="#001F3F"/>
+    <path d="M780 300 A350 350 0 1 0 780 724" fill="none" stroke="#E65100" strokeWidth="120" strokeLinecap="round"/>
+    <path d="M380 320 V704 M380 512 L650 320 M380 512 L650 704" fill="none" stroke="#ffffff" strokeWidth="100" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="780" cy="512" r="50" fill="#2E7D32"/>
+  </svg>
+);
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navItems = [
     { name: 'Services', href: '/#services' },
-    { name: 'Technologie', href: '/#tracking' },
+    { name: 'Suivi', href: '/#tracking' },
+    { name: 'Télécharger', href: '/#telechargement' },
     { name: 'Contact', href: '/#contact' },
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center p-6 lg:p-10 pointer-events-none">
-      <div className="container mx-auto flex items-center justify-between pointer-events-auto">
-        
-        {/* Capsule Logo Détachée */}
-        <motion.a 
-          href="/" 
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="flex items-center gap-3 bg-white/95 backdrop-blur-2xl border border-brand-border px-6 py-3 rounded-full shadow-lg hover:border-brand-red transition-all group"
-        >
-          <div className="w-6 h-6 bg-brand-red rounded-sm group-hover:rotate-45 transition-transform duration-500" />
-          <span className="text-sm font-black tracking-tighter uppercase">KKC</span>
-        </motion.a>
+    <header className="fixed top-0 left-0 right-0 z-50">
+      <div className={`transition-all duration-500 ${isScrolled ? 'py-3' : 'py-5'}`}>
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className={`flex items-center justify-between rounded-2xl px-5 py-3 transition-all duration-500 ${isScrolled ? 'glass float-shadow' : ''}`}>
 
-        {/* Dock de Navigation Central */}
-        <nav className={`hidden lg:flex items-center gap-2 p-1.5 rounded-full border transition-all duration-700 ${isScrolled ? 'bg-brand-black/95 backdrop-blur-2xl border-white/10 shadow-2xl translate-y-2' : 'bg-white/90 backdrop-blur-xl border-brand-border shadow-md'}`}>
-          {navItems.map((item) => (
-            <a 
-              key={item.name} 
-              href={item.href} 
-              className={`px-6 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] transition-all hover:bg-brand-red hover:text-white ${isScrolled ? 'text-white' : 'text-brand-black'}`}
+            {/* Logo */}
+            <motion.a
+              href="/"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className={`flex items-center gap-3 group px-3 py-2 rounded-xl transition-all duration-500 ${isScrolled ? '' : 'bg-white/95 shadow-lg shadow-black/10 backdrop-blur-sm'}`}
             >
-              {item.name}
-            </a>
-          ))}
-        </nav>
+              <KKCLogo size={34} />
+              <div className="hidden sm:block">
+                <span className="font-display font-bold text-base text-navy-500 tracking-tight">KKC</span>
+                <span className="font-display font-bold text-base text-orange-500 tracking-tight ml-1">Réservation</span>
+              </div>
+            </motion.a>
 
-        {/* Capsule Action Droite */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="flex items-center gap-4"
-        >
-          <a href="/#telechargement" className="hidden sm:flex bg-brand-red text-white px-8 py-3.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] hover:bg-brand-black transition-all items-center gap-2 shadow-xl shadow-brand-red/20 border border-transparent hover:border-white/10">
-            INSTALLER <ArrowUpRight size={14} />
-          </a>
-          
-          <button 
-            className="lg:hidden w-12 h-12 bg-white border border-brand-border rounded-full flex items-center justify-center shadow-lg"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </motion.div>
+            {/* Desktop Nav */}
+            <nav className="hidden lg:flex items-center gap-1">
+              {navItems.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className={`px-5 py-2 rounded-xl text-[13px] font-medium transition-all ${isScrolled ? 'text-navy-500 hover:bg-navy-500/5 hover:text-orange-600' : 'text-white/70 hover:bg-white/10 hover:text-white'}`}
+                >
+                  {item.name}
+                </a>
+              ))}
+            </nav>
+
+            {/* CTA + Mobile Toggle */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="flex items-center gap-3"
+            >
+              <a
+                href="/#telechargement"
+                className="hidden sm:inline-flex items-center gap-2 gradient-orange text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:shadow-lg hover:shadow-orange-500/25 transition-all duration-300 hover:-translate-y-0.5"
+              >
+                <IconDownload size={15} />
+                Installer
+              </a>
+
+              <button
+                className="lg:hidden w-11 h-11 rounded-xl border border-navy-100 bg-white flex items-center justify-center text-navy-500 hover:border-orange-300 transition-colors"
+                onClick={() => setIsOpen(!isOpen)}
+              >
+                {isOpen ? <IconX size={20} /> : <IconMenu size={20} />}
+              </button>
+            </motion.div>
+          </div>
+        </div>
       </div>
 
-      {/* Overlay Menu Mobile Premium */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.98, y: -10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.98, y: -10 }}
-            className="fixed inset-4 top-24 bottom-auto bg-brand-black/95 backdrop-blur-3xl rounded-[2.5rem] p-12 lg:hidden flex flex-col gap-10 shadow-2xl pointer-events-auto border border-white/5"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-x-4 top-24 glass-dark rounded-2xl p-8 lg:hidden flex flex-col gap-2 shadow-2xl"
           >
-            <div className="flex flex-col gap-6">
-              {navItems.map((item, i) => (
-                <motion.a 
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                  key={item.name} 
-                  href={item.href} 
-                  onClick={() => setIsOpen(false)} 
-                  className="text-5xl font-black uppercase text-white tracking-tighter hover:text-brand-red transition-colors"
-                >
-                  {item.name}
-                </motion.a>
-              ))}
-            </div>
-            <div className="mt-auto">
-              <a href="/#telechargement" onClick={() => setIsOpen(false)} className="bg-brand-red text-white text-center py-7 rounded-3xl font-black uppercase tracking-widest block text-lg shadow-2xl shadow-brand-red/20">
-                TÉLÉCHARGER L'APK
+            {navItems.map((item, i) => (
+              <motion.a
+                initial={{ opacity: 0, x: -15 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.06 }}
+                key={item.name}
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className="text-white text-lg font-semibold py-3 px-4 rounded-xl hover:bg-white/10 transition-colors"
+              >
+                {item.name}
+              </motion.a>
+            ))}
+            <div className="pt-4 mt-2 border-t border-white/10">
+              <a
+                href="/#telechargement"
+                onClick={() => setIsOpen(false)}
+                className="gradient-orange text-white text-center py-4 rounded-xl font-semibold block text-base"
+              >
+                Télécharger l'application
               </a>
             </div>
           </motion.div>
@@ -102,4 +125,5 @@ const Header: React.FC = () => {
   );
 };
 
+export { KKCLogo };
 export default Header;

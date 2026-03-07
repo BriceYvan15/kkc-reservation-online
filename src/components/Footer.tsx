@@ -1,46 +1,84 @@
-
 import React from 'react';
+import { KKCLogo } from './Header';
+import { IconMail, IconMapPin, IconPhone } from './Icons';
 
 const Footer: React.FC = () => {
   return (
-    <footer className="bg-white py-24 border-t border-brand-border">
-      <div className="container mx-auto px-8">
-        <div className="flex flex-col lg:flex-row justify-between items-start gap-20 mb-32">
-          
-          <div className="max-w-sm">
-            <span className="text-4xl font-black uppercase tracking-tighter mb-8 block">
-              KKC <span className="text-brand-red">RÉSERVATION</span>
-            </span>
-            <p className="text-gray-400 font-light leading-relaxed">
+    <footer className="bg-navy-500 text-white pt-16 pb-8">
+      <div className="container mx-auto px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-14">
+
+          {/* Brand */}
+          <div className="lg:col-span-1">
+            <div className="flex items-center gap-3 mb-5">
+              <KKCLogo size={30} />
+              <div>
+                <span className="font-display font-bold text-base text-white">KKC</span>
+                <span className="font-display font-bold text-base text-orange-400 ml-1">Réservation</span>
+              </div>
+            </div>
+            <p className="text-white/40 text-sm leading-relaxed max-w-xs">
               Propulser le commerce ivoirien par l'innovation logistique. Une vision moderne pour un pays en mouvement.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-24">
-            <div>
-              <h5 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-8">Navigation</h5>
-              <ul className="space-y-4 font-bold text-sm uppercase">
-                <li><a href="/#accueil" className="hover:text-brand-red">Accueil</a></li>
-                <li><a href="/#services" className="hover:text-brand-red">Services</a></li>
-                <li><a href="/#telechargement" className="hover:text-brand-red">Application</a></li>
-              </ul>
-            </div>
-            <div>
-              <h5 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-8">Contact</h5>
-              <ul className="space-y-4 font-bold text-sm uppercase">
-                <li><a href="#" className="hover:text-brand-red">Bouaké, CI</a></li>
-                <li><a href="tel:0779019626" className="hover:text-brand-red">0779019626</a></li>
-                <li><a href="mailto:kkcreservation@gmail.com" className="hover:text-brand-red">kkcreservation@gmail.com</a></li>
-              </ul>
-            </div>
+          {/* Navigation */}
+          <div>
+            <h5 className="text-xs font-semibold uppercase tracking-wider text-white/50 mb-5">Navigation</h5>
+            <ul className="space-y-3">
+              {[
+                { name: "Accueil", href: "/#accueil" },
+                { name: "Services", href: "/#services" },
+                { name: "Suivi", href: "/#tracking" },
+                { name: "Télécharger", href: "/#telechargement" },
+                { name: "Contact", href: "/#contact" },
+              ].map(link => (
+                <li key={link.name}>
+                  <a href={link.href} className="text-white/60 text-sm hover:text-orange-400 transition-colors">{link.name}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div>
+            <h5 className="text-xs font-semibold uppercase tracking-wider text-white/50 mb-5">Légal</h5>
+            <ul className="space-y-3">
+              <li><a href="/confidentialite" className="text-white/60 text-sm hover:text-orange-400 transition-colors">Politique de confidentialité</a></li>
+              <li><a href="/mentions-legales" className="text-white/60 text-sm hover:text-orange-400 transition-colors">Mentions légales</a></li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h5 className="text-xs font-semibold uppercase tracking-wider text-white/50 mb-5">Contact</h5>
+            <ul className="space-y-3">
+              <li className="flex items-center gap-2.5">
+                <IconMapPin size={14} className="text-orange-400 shrink-0" />
+                <span className="text-white/60 text-sm">Bouaké, Côte d'Ivoire</span>
+              </li>
+              <li>
+                <a href="tel:0779019626" className="flex items-center gap-2.5 text-white/60 text-sm hover:text-orange-400 transition-colors">
+                  <IconPhone size={14} className="text-orange-400 shrink-0" />
+                  07 79 01 96 26
+                </a>
+              </li>
+              <li>
+                <a href="mailto:kkcreservation@gmail.com" className="flex items-center gap-2.5 text-white/60 text-sm hover:text-orange-400 transition-colors">
+                  <IconMail size={14} className="text-orange-400 shrink-0" />
+                  kkcreservation@gmail.com
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-center pt-12 border-t border-brand-border gap-6">
-          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400 italic">© 2026 KKC RES — TOUS DROITS RÉSERVÉS</p>
-          <div className="flex gap-12 text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400 italic">
-            <a href="/confidentialite" className="hover:text-brand-red transition-colors">CONFIDENTIALITÉ</a>
-            <a href="/mentions-legales" className="hover:text-brand-red transition-colors">MENTIONS LÉGALES</a>
+        {/* Bottom bar */}
+        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/10 gap-4">
+          <p className="text-white/30 text-xs">© 2026 KKC Réservation — Tous droits réservés</p>
+          <div className="flex gap-6 text-white/30 text-xs">
+            <a href="/confidentialite" className="hover:text-orange-400 transition-colors">Confidentialité</a>
+            <a href="/mentions-legales" className="hover:text-orange-400 transition-colors">Mentions légales</a>
           </div>
         </div>
       </div>

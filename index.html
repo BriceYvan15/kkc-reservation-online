@@ -1,26 +1,99 @@
-
 <!DOCTYPE html>
 <html lang="fr" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KKC Réservation | L'excellence du transport ivoirien</title>
+
+    <!-- Titre & Description -->
+    <title>KKC Réservation | Transport, Livraison & Réservation de Tickets en Côte d'Ivoire</title>
+    <meta name="description" content="KKC Réservation : réservez vos camions de transport de marchandises, achetez vos tickets de bus et de car, et suivez vos livraisons en temps réel partout en Côte d'Ivoire. Application mobile disponible." />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Mots-clés SEO -->
+    <meta name="keywords" content="KKC, KKC Réservation, réservation transport, transport Côte d'Ivoire, livraison colis, camion de transport, ticket de bus, réservation car, transport de marchandises, logistique Côte d'Ivoire, suivi livraison, application transport, Abidjan transport, Yamoussoukro, Bouaké, San Pedro, réservation en ligne, transport routier, fret Côte d'Ivoire, déménagement, expédition colis, KKC transport, plateforme de réservation, mobilité Côte d'Ivoire" />
+
+    <!-- Auteur & Langue -->
+    <meta name="author" content="KKC Réservation" />
+    <meta name="language" content="fr" />
+    <meta name="robots" content="index, follow" />
+    <meta name="revisit-after" content="7 days" />
+
+    <!-- Thème -->
+    <meta name="theme-color" content="#001F3F" />
+    <meta name="msapplication-navbutton-color" content="#001F3F" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="KKC Réservation" />
+
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="KKC Réservation — Transport & Livraison en Côte d'Ivoire" />
+    <meta property="og:description" content="Réservez vos camions, achetez vos tickets de bus/car et suivez vos livraisons en temps réel. L'application de transport n°1 en Côte d'Ivoire." />
+    <meta property="og:url" content="https://kkc-reservation.com" />
+    <meta property="og:site_name" content="KKC Réservation" />
+    <meta property="og:locale" content="fr_CI" />
+    <meta property="og:image" content="/app-screenshot.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="KKC Réservation - Application de transport et livraison" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KKC Réservation — Transport & Livraison en Côte d'Ivoire" />
+    <meta name="twitter:description" content="Réservez vos camions, achetez vos tickets de bus et suivez vos livraisons en temps réel partout en Côte d'Ivoire." />
+    <meta name="twitter:image" content="/app-screenshot.jpg" />
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://kkc-reservation.com" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
       tailwind.config = {
         theme: {
           extend: {
             colors: {
-              brand: {
-                red: '#D32F2F',
-                black: '#111111',
-                light: '#F8F8F8',
-                border: '#EEEEEE',
-              }
+              navy: {
+                50: '#E6EBF0',
+                100: '#B3C2D1',
+                200: '#8099B3',
+                300: '#4D7094',
+                400: '#264D76',
+                500: '#001F3F',
+                600: '#001A36',
+                700: '#00142B',
+                800: '#000F20',
+                900: '#000A16',
+              },
+              orange: {
+                50: '#FFF3E0',
+                100: '#FFE0B2',
+                200: '#FFCC80',
+                300: '#FFB74D',
+                400: '#FFA726',
+                500: '#EF6C00',
+                600: '#E65100',
+                700: '#D84315',
+                800: '#BF360C',
+                900: '#A52A00',
+              },
+              forest: {
+                50: '#E8F5E9',
+                100: '#C8E6C9',
+                200: '#A5D6A7',
+                300: '#81C784',
+                400: '#66BB6A',
+                500: '#2E7D32',
+                600: '#257A27',
+                700: '#1B5E20',
+                800: '#145218',
+                900: '#0D3B10',
+              },
             },
             fontFamily: {
-              sans: ['Lexend', 'sans-serif'],
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              display: ['Space Grotesk', 'sans-serif'],
             },
           },
         },
@@ -28,59 +101,73 @@
     </script>
     <style>
       body {
-        font-family: 'Lexend', sans-serif;
-        background-color: #FFFFFF;
-        color: #111111;
+        font-family: 'Inter', system-ui, sans-serif;
+        background-color: #FAFBFC;
+        color: #001F3F;
         overflow-x: hidden;
-      }
-      
-      .text-outline {
-        -webkit-text-stroke: 1px #111111;
-        color: transparent;
+        -webkit-font-smoothing: antialiased;
       }
 
-      .reveal-text {
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+      .gradient-navy { background: linear-gradient(135deg, #001F3F 0%, #002B57 100%); }
+      .gradient-orange { background: linear-gradient(135deg, #EF6C00 0%, #D84315 100%); }
+      .gradient-hero { background: linear-gradient(160deg, #001F3F 0%, #002B57 40%, #003366 100%); }
+      .gradient-glow { background: radial-gradient(ellipse at 30% 50%, rgba(239,108,0,0.15) 0%, transparent 60%); }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .glass-dark {
+        background: rgba(0, 31, 63, 0.85);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
       }
 
-      .parallax-img {
-        transition: transform 0.5s cubic-bezier(0, 0, 0.2, 1);
-      }
+      .float-shadow { box-shadow: 0 20px 60px -15px rgba(0, 31, 63, 0.15); }
+      .card-hover { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+      .card-hover:hover { transform: translateY(-6px); box-shadow: 0 25px 60px -12px rgba(0, 31, 63, 0.2); }
 
-      .btn-hover {
-        position: relative;
-        overflow: hidden;
-      }
-      .btn-hover::after {
-        content: '';
-        position: absolute;
-        top: 0; left: -100%;
-        width: 100%; height: 100%;
-        background: white;
-        opacity: 0.1;
-        transition: left 0.3s ease;
-      }
-      .btn-hover:hover::after {
-        left: 0;
-      }
+      ::-webkit-scrollbar { width: 5px; }
+      ::-webkit-scrollbar-track { background: #FAFBFC; }
+      ::-webkit-scrollbar-thumb { background: #EF6C00; border-radius: 10px; }
 
-      ::-webkit-scrollbar { width: 4px; }
-      ::-webkit-scrollbar-track { background: #FFFFFF; }
-      ::-webkit-scrollbar-thumb { background: #D32F2F; }
+      @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+      .animate-float { animation: float 6s ease-in-out infinite; }
+      @keyframes pulse-ring { 0% { transform: scale(0.9); opacity: 0.6; } 100% { transform: scale(1.3); opacity: 0; } }
+      .animate-pulse-ring { animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
     </style>
-    <script type="importmap">
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
     {
-      "imports": {
-        "react": "https://esm.sh/react@^19.2.3",
-        "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-        "react/": "https://esm.sh/react@^19.2.3/",
-        "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
-        "framer-motion": "https://esm.sh/framer-motion@^12.29.2"
+      "@context": "https://schema.org",
+      "@type": "MobileApplication",
+      "name": "KKC Réservation",
+      "operatingSystem": "Android",
+      "applicationCategory": "TravelApplication",
+      "description": "Application de réservation de transport et livraison en Côte d'Ivoire. Réservez vos camions, tickets de bus et suivez vos colis en temps réel.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "XOF"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "KKC Réservation",
+        "url": "https://kkc-reservation.com",
+        "areaServed": {
+          "@type": "Country",
+          "name": "Côte d'Ivoire"
+        },
+        "serviceType": ["Transport de marchandises", "Réservation de tickets de bus", "Livraison de colis", "Transport routier", "Logistique"]
       }
     }
     </script>
-  <link rel="stylesheet" href="/index.css">
-</head>
+
+    <link rel="stylesheet" href="/index.css">
+  </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
